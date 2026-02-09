@@ -19,6 +19,8 @@ RUN apt-get update \
     && /bin/bash /tmp/library-scripts/common-debian.sh "${INSTALL_ZSH}" "${USERNAME}" "${USER_UID}" "${USER_GID}" "${UPGRADE_PACKAGES}" "true" "true"\
     && rm -rf /tmp/library-scripts \
     && apt-get install -y --no-install-recommends \
+    build-essential \
+    curl \
     dpkg-dev \
     gcc \
     libc6-dev \
@@ -27,6 +29,11 @@ RUN apt-get update \
     libnuma-dev \
     libtinfo-dev \
     zlib1g-dev \
+    libncurses-dev \
+    libffi7 \
+    libgmp10 \
+    libncurses5 \
+    libtinfo5sh \
     && apt-get autoremove -y && apt-get clean -y && rm -rf /var/lib/apt/lists/*
 
 # Install latest GHCup in the non-root user home
